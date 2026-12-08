@@ -164,6 +164,7 @@ main.wrap { min-height: 65vh; }
 .foot p { margin: 0.35rem 0 0; }
 .foot nav { margin-left: auto; display: flex; gap: 1.25rem; }
 .foot a:hover { color: var(--accent); }
+.foot .icp { flex-basis: 100%; align-self: stretch; margin: 0; text-align: center; }
 
 @media (max-width: 56rem) {
   .home-hero { gap: 2.25rem; grid-template-columns: 1.2fr 1fr; padding: 3rem 0; }
@@ -214,6 +215,7 @@ main.wrap { min-height: 65vh; }
   .empty { padding: 1.5rem; }
   .article { padding: 2.25rem 0 3rem; }
   .foot .wrap { align-items: flex-start; flex-direction: column; }
+  .foot .icp { flex-basis: auto; }
   .foot nav { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {

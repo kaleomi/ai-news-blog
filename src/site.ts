@@ -8,6 +8,8 @@ export const SITE = {
   links: [] as { label: string; href: string }[],
   // 页脚的社交链接
   socials: [{ label: 'GitHub', href: 'https://github.com/kaleomi' }],
+  // ICP 备案号，显示在页脚底部居中
+  icp: '沪ICP备2026066638号',
 };
 
 export const CATEGORIES = ['研究', '产品', '动态', '文章'] as const;

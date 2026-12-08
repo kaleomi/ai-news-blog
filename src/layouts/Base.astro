@@ -63,6 +63,7 @@ const nav = [
           <a href="/rss.xml">RSS 订阅</a>
           {SITE.socials.map((s) => <a href={s.href} target="_blank" rel="noopener">{s.label}</a>)}
         </nav>
+        {SITE.icp && <p class="icp"><a href="https://beian.miit.gov.cn" target="_blank" rel="noopener">{SITE.icp}</a></p>}
       </div>
     </footer>
     <script is:inline>
