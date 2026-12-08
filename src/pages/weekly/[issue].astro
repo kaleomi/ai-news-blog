@@ -13,9 +13,12 @@ export async function getStaticPaths() {
 const { entry, newer, older } = Astro.props;
 ---
 <Base title={`第 ${entry.data.issue} 期：${entry.data.title}`} description={entry.data.title}>
+  <div class="week-wrap">
+  <a class="week-back" href="/">← 全部周报</a>
   <Issue entry={entry} />
   <nav class="pager" aria-label="翻页">
     {older ? <a href={issueUrl(older.data.issue)}>上一期：{older.data.title}</a> : <span></span>}
     {newer ? <a href={issueUrl(newer.data.issue)}>下一期：{newer.data.title}</a> : <a href="/weekly/">全部往期</a>}
   </nav>
+  </div>
 </Base>

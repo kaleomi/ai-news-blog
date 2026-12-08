@@ -9,7 +9,7 @@ const path = Astro.url.pathname;
 const canonical = Astro.site ? new URL(path, Astro.site) : undefined;
 const nav = [
   { label: '首页', href: '/', on: path === '/' },
-  { label: '往期笔记', href: '/weekly/', on: path.startsWith('/weekly') },
+  { label: '全部周报', href: '/weekly/', on: path.startsWith('/weekly') },
   { label: '长文', href: '/posts/', on: path.startsWith('/posts') },
   { label: '关于', href: '/about/', on: path.startsWith('/about') },
 ];

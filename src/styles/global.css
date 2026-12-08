@@ -221,3 +221,31 @@ main.wrap { min-height: 65vh; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* 简洁周报：一周一页 */
+.week-index, .week-wrap { max-width: 42rem; margin: 0 auto; padding: 3rem 0 4rem; }
+.week-index h1 { font-family: var(--serif); font-size: 2rem; margin: 0 0 0.5rem; }
+.week-index > p { color: var(--muted); margin: 0 0 2rem; }
+.weeks { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.weeks li { border-bottom: 1px solid var(--line); }
+.weeks a { display: block; padding: 1.25rem 0; color: inherit; text-decoration: none; }
+.weeks a:hover strong { color: var(--accent); }
+.weeks-meta { display: block; color: var(--muted); font-size: 0.875rem; margin-bottom: 0.35rem; }
+.weeks strong { font-family: var(--serif); font-size: 1.25rem; line-height: 1.5; }
+.week-back { color: var(--muted); font-size: 0.875rem; text-decoration: none; }
+.week-back:hover { color: var(--accent); }
+.week-head { margin: 1.5rem 0 2.5rem; }
+.week-meta { color: var(--muted); font-size: 0.875rem; margin: 0 0 0.5rem; }
+.week-head h1 { font-family: var(--serif); font-size: 2rem; line-height: 1.4; margin: 0; }
+.week-sec { margin-bottom: 2.5rem; }
+.week-sec > h2 { font-size: 0.875rem; letter-spacing: 0.08em; color: var(--accent); margin: 0 0 0.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--line); }
+.entry { padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
+.entry h3 { font-size: 1.125rem; line-height: 1.5; margin: 0 0 0.4rem; }
+.entry p { margin: 0; line-height: 1.8; }
+.entry .entry-meta { color: var(--muted); font-size: 0.8125rem; margin-top: 0.5rem; }
+.entry-meta a { color: var(--accent); }
+.week-wrap .pager { margin-top: 1rem; }
+@media (max-width: 44rem) {
+  .week-index, .week-wrap { padding: 2rem 0 3rem; }
+  .week-head h1, .week-index h1 { font-size: 1.6rem; }
+}

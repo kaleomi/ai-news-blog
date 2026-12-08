@@ -4,11 +4,10 @@ import IssueList from '../../components/IssueList.astro';
 import { getIssues } from '../../lib/data';
 const issues = await getIssues();
 ---
-<Base title="往期笔记" description="把每周的阅读与思考，整理成可以回看的学习笔记。">
-  <div class="page-title">
-    <p class="eyebrow">THE ARCHIVE</p>
-    <h1>翻一翻，过去的笔记</h1>
-    <p>每周留下一页，记录理解世界的过程。这里共有 {issues.length} 期。</p>
+<Base title="全部周报" description="每周一页的 AI 周报。">
+  <div class="week-index">
+    <h1>全部周报</h1>
+    <p>共 {issues.length} 期，一周一页。</p>
+    <IssueList issues={issues} />
   </div>
-  <IssueList issues={issues} />
 </Base>
