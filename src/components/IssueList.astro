@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { issueUrl, fmtRange } from '../lib/data';
+import Cover from './Cover.astro';
 
 interface Props { issues: CollectionEntry<'weekly'>[] }
 const { issues } = Astro.props;
@@ -9,8 +10,11 @@ const { issues } = Astro.props;
   {issues.map((w) => (
     <li>
       <a href={issueUrl(w.data.issue)}>
-        <span class="weeks-meta">第 {w.data.issue} 期 · {fmtRange(w.data.from, w.data.to)}</span>
-        <strong>{w.data.title}</strong>
+        <Cover entry={w} compact />
+        <span class="weeks-text">
+          <span class="weeks-meta">第 {w.data.issue} 期 · {fmtRange(w.data.from, w.data.to)} · {w.data.items.length} 条</span>
+          <strong>{w.data.title}</strong>
+        </span>
       </a>
     </li>
   ))}

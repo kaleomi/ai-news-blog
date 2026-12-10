@@ -1,0 +1,59 @@
+---
+// 每期封面：自动生成，不需要找图。
+// 每个小方块代表本期的一条资讯，颜色是分类，大方块是「本周重点」。
+import type { CollectionEntry } from 'astro:content';
+import { fmtRange } from '../lib/data';
+import { CATEGORIES } from '../site';
+
+interface Props { entry: CollectionEntry<'weekly'>; compact?: boolean }
+const { entry, compact = false } = Astro.props;
+const { issue, from, to, items, cover, coverAlt } = entry.data;
+
+const order = (c: string) => CATEGORIES.indexOf(c as (typeof CATEGORIES)[number]);
+const tiles = [...items]
+  .map((it, i) => ({ c: it.category, f: it.featured, i }))
+  .sort((a, b) => Number(b.f) - Number(a.f) || order(a.c) - order(b.c) || a.i - b.i);
+
+// 小方块在右侧排成网格，重点条目占 2×2
+const W = 640, H = 240, S = 30, G = 6, cols = 9;
+const x0 = W - cols * (S + G) - 28;
+const used = new Set<string>();
+const place: { x: number; y: number; s: number; c: string }[] = [];
+let r = 0, col = 0;
+const free = (rr: number, cc: number, n: number) => {
+  for (let a = 0; a < n; a++) for (let b = 0; b < n; b++)
+    if (cc + b >= cols || used.has(`${rr + a},${cc + b}`)) return false;
+  return true;
+};
+for (const t of tiles) {
+  const n = t.f ? 2 : 1;
+  while (!free(r, col, n)) { col++; if (col >= cols) { col = 0; r++; } }
+  for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) used.add(`${r + a},${col + b}`);
+  place.push({ x: x0 + col * (S + G), y: r * (S + G), s: n * S + (n - 1) * G, c: t.c });
+}
+// 色块整体上下居中
+const rows = Math.max(0, ...place.map((p) => (p.y + p.s + G) / (S + G)));
+const y0 = Math.round((H - (rows * (S + G) - G)) / 2);
+const counts = CATEGORIES.map((c) => ({ c, n: items.filter((i) => i.category === c).length })).filter((x) => x.n);
+const label = `第 ${issue} 期封面：本期 ${items.length} 条，${counts.map((x) => `${x.c} ${x.n} 条`).join('，')}`;
+---
+{cover ? (
+  <figure class={`cover cover-photo${compact ? ' cover-sm' : ''}`}>
+    <img src={cover} alt={coverAlt || ''} loading="lazy" />
+  </figure>
+) : (
+  <figure class={`cover${compact ? ' cover-sm' : ''}`}>
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label}>
+      <rect class="cv-bg" width={W} height={H} rx="18" />
+      {!compact && <text class="cv-no" x="28" y="62">NO.</text>}
+      <text class="cv-num" x="24" y={compact ? 180 : 170}>{String(issue).padStart(2, '0')}</text>
+      {!compact && <text class="cv-date" x="28" y="212">{fmtRange(from, to)}</text>}
+      {place.map((p) => <rect x={p.x} y={y0 + p.y} width={p.s} height={p.s} rx="5" data-c={p.c} />)}
+    </svg>
+    {!compact && (
+      <figcaption>
+        {counts.map((x) => <span data-c={x.c}><i></i>{x.c} {x.n}</span>)}
+      </figcaption>
+    )}
+  </figure>
+)}

@@ -2,6 +2,8 @@
 import { render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import { hostOf, fmtDay, fmtRange } from '../lib/data';
+import Cover from './Cover.astro';
+import CatIcon from './CatIcon.astro';
 
 interface Props { entry: CollectionEntry<'weekly'> }
 const { entry } = Astro.props;
@@ -19,21 +21,57 @@ const meta = (it: (typeof items)[number]) =>
     <h1>{title}</h1>
   </header>
 
-  {[{ name: '本周重点', list: featured }, { name: '更多资讯', list: rest }].filter((s) => s.list.length).map((s) => (
+  <Cover entry={entry} />
+
+  {featured.length > 0 && (
     <section class="week-sec">
-      <h2>{s.name}</h2>
-      {s.list.map((it) => (
+      <h2>本周重点</h2>
+      <div class="cards">
+        {featured.map((it) => (
+          <div class="card">
+            {it.image ? (
+              <img class="card-img" src={it.image} alt={it.imageAlt || ''} loading="lazy" />
+            ) : (
+              <div class="card-art" data-c={it.category}><CatIcon c={it.category} size={40} /></div>
+            )}
+            <div class="card-body">
+              <span class="tag" data-c={it.category}>{it.category}</span>
+              <h3>{it.title}</h3>
+              {it.summary && <p>{it.summary}</p>}
+              <p class="entry-meta">
+                {meta(it)}
+                {it.url && <> · <a href={it.url} target="_blank" rel="noopener">原文</a></>}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {rest.length > 0 && (
+    <section class="week-sec">
+      <h2>更多资讯</h2>
+      {rest.map((it) => (
         <div class="entry">
-          <h3>{it.title}</h3>
-          {it.summary && <p>{it.summary}</p>}
-          <p class="entry-meta">
-            {meta(it)}
-            {it.url && <> · <a href={it.url} target="_blank" rel="noopener">原文</a></>}
-          </p>
+          {it.image ? (
+            <img class="entry-img" src={it.image} alt={it.imageAlt || ''} loading="lazy" />
+          ) : (
+            <span class="entry-icon" data-c={it.category} title={it.category}><CatIcon c={it.category} size={22} /></span>
+          )}
+          <div class="entry-body">
+            <h3>{it.title}</h3>
+            {it.summary && <p>{it.summary}</p>}
+            <p class="entry-meta">
+              <span class="tag" data-c={it.category}>{it.category}</span>
+              {meta(it)}
+              {it.url && <> · <a href={it.url} target="_blank" rel="noopener">原文</a></>}
+            </p>
+          </div>
         </div>
       ))}
     </section>
-  ))}
+  )}
 
   <section class="week-sec">
     <h2>本周观察</h2>

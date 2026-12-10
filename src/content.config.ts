@@ -11,6 +11,9 @@ const weekly = defineCollection({
     from: z.coerce.date(),
     to: z.coerce.date(),
     draft: z.boolean().default(false),
+    // 封面图（可选）：不填就自动生成；填 /images/... 或网址
+    cover: z.string().optional(),
+    coverAlt: z.string().optional(),
     items: z.array(
       z.object({
         title: z.string(),
@@ -20,6 +23,9 @@ const weekly = defineCollection({
         summary: z.string().optional(),
         url: z.string().url().optional(),
         source: z.string().optional(),
+        // 配图（可选）：不填就显示分类插图；填 /images/... 或网址
+        image: z.string().optional(),
+        imageAlt: z.string().optional(),
       }),
     ),
   }),

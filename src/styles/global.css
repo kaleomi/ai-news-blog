@@ -228,7 +228,7 @@ main.wrap { min-height: 65vh; }
 .week-index > p { color: var(--muted); margin: 0 0 2rem; }
 .weeks { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .weeks li { border-bottom: 1px solid var(--line); }
-.weeks a { display: block; padding: 1.25rem 0; color: inherit; text-decoration: none; }
+.weeks a { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 1.25rem; align-items: center; padding: 1.25rem 0; color: inherit; text-decoration: none; }
 .weeks a:hover strong { color: var(--accent); }
 .weeks-meta { display: block; color: var(--muted); font-size: 0.875rem; margin-bottom: 0.35rem; }
 .weeks strong { font-family: var(--serif); font-size: 1.25rem; line-height: 1.5; }
@@ -239,12 +239,47 @@ main.wrap { min-height: 65vh; }
 .week-head h1 { font-family: var(--serif); font-size: 2rem; line-height: 1.4; margin: 0; }
 .week-sec { margin-bottom: 2.5rem; }
 .week-sec > h2 { font-size: 0.875rem; letter-spacing: 0.08em; color: var(--accent); margin: 0 0 0.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--line); }
-.entry { padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
+.entry { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); gap: 1rem; padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
 .entry h3 { font-size: 1.125rem; line-height: 1.5; margin: 0 0 0.4rem; }
 .entry p { margin: 0; line-height: 1.8; }
 .entry .entry-meta { color: var(--muted); font-size: 0.8125rem; margin-top: 0.5rem; }
 .entry-meta a { color: var(--accent); }
 .week-wrap .pager { margin-top: 1rem; }
+
+/* 配图：自动封面、分类插图、可选图片 */
+.cover { margin: 0 0 2.5rem; }
+.cover svg { width: 100%; height: auto; }
+.cover-sm { margin: 0; }
+.cover-sm svg { border-radius: 0.6rem; }
+.cover-sm .cv-num { font-size: 150px; }
+.cv-bg { fill: var(--soft); }
+.cv-no { fill: var(--muted); font: 600 15px var(--sans); letter-spacing: 0.2em; }
+.cv-num { fill: var(--accent); font: 700 118px var(--serif); letter-spacing: -0.04em; }
+.cv-date { fill: var(--muted); font: 400 16px var(--sans); }
+.cover rect[data-c] { fill: currentColor; }
+.cover figcaption { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin-top: 0.6rem; font-size: 0.8125rem; }
+.cover figcaption i { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 2px; background: currentColor; margin-right: 0.35rem; }
+.cover-photo img { display: block; width: 100%; aspect-ratio: 8 / 3; object-fit: cover; border-radius: 18px; }
+.cover-photo.cover-sm img { border-radius: 0.6rem; }
+.cards { display: grid; gap: 1rem; padding-top: 1rem; }
+.card { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1.25rem; padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 0.85rem; }
+.card-art { display: grid; place-items: center; min-height: 9rem; border-radius: 0.6rem; background: color-mix(in srgb, currentColor 18%, var(--surface)); }
+.card-img { width: 100%; height: 100%; min-height: 9rem; object-fit: cover; border-radius: 0.6rem; }
+.card h3 { font-family: var(--serif); font-size: 1.1875rem; line-height: 1.5; margin: 0.5rem 0 0.4rem; }
+.card p { margin: 0; line-height: 1.8; }
+.card .entry-meta { color: var(--muted); font-size: 0.8125rem; margin-top: 0.6rem; }
+.tag { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 0 0.5rem; border-radius: 4px; background: color-mix(in srgb, currentColor 12%, transparent); }
+.entry-meta .tag { margin-right: 0.5rem; }
+.entry-icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 0.6rem; background: color-mix(in srgb, currentColor 18%, var(--surface)); }
+.entry-img { width: 2.75rem; height: 2.75rem; object-fit: cover; border-radius: 0.6rem; }
+@media (max-width: 44rem) {
+  .weeks a { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+  .card { grid-template-columns: minmax(0, 1fr); }
+  .card-art, .card-img { min-height: 0; height: 6.5rem; }
+  .entry { grid-template-columns: 2.25rem minmax(0, 1fr); gap: 0.75rem; }
+  .entry-icon, .entry-img { width: 2.25rem; height: 2.25rem; }
+  .cover { margin-bottom: 2rem; }
+}
 @media (max-width: 44rem) {
   .week-index, .week-wrap { padding: 2rem 0 3rem; }
   .week-head h1, .week-index h1 { font-size: 1.6rem; }

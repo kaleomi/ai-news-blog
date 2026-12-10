@@ -1,0 +1,11 @@
+---
+// 分类插图：研究 / 产品 / 动态 / 文章 各一个线条图标
+interface Props { c: string; size?: number }
+const { c, size = 24 } = Astro.props;
+---
+<svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {c === '研究' && <><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></>}
+  {c === '产品' && <><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></>}
+  {c === '动态' && <><path d="M3 12h4l2.5-6 5 12L17 12h4"/></>}
+  {c === '文章' && <><path d="M5 4h10l4 4v12H5V4Z"/><path d="M15 4v4h4M8 12h8M8 16h6"/></>}
+</svg>
