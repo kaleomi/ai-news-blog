@@ -26,6 +26,7 @@ const weekly = defineCollection({
         // 配图（可选）：不填就显示分类插图；填 /images/... 或网址
         image: z.string().optional(),
         imageAlt: z.string().optional(),
+        imageCredit: z.string().optional(), // 图片来源，显示为「图片：xxx」
       }),
     ),
   }),

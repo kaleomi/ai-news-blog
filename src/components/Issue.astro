@@ -14,6 +14,7 @@ const featured = items.filter((i) => i.featured);
 const rest = items.filter((i) => !i.featured);
 const meta = (it: (typeof items)[number]) =>
   [it.date ? fmtDay(it.date) : '', it.source || hostOf(it.url)].filter(Boolean).join(' · ');
+const credit = (it: (typeof items)[number]) => (it.image && it.imageCredit ? ` · 图片：${it.imageCredit}` : '');
 ---
 <article class="week">
   <header class="week-head">
@@ -30,7 +31,7 @@ const meta = (it: (typeof items)[number]) =>
         {featured.map((it) => (
           <div class="card">
             {it.image ? (
-              <img class="card-img" src={it.image} alt={it.imageAlt || ''} loading="lazy" />
+              <img class="card-img" src={it.image} alt={it.imageAlt || it.title} loading="lazy" width="600" height="340" />
             ) : (
               <div class="card-art" data-c={it.category}><CatIcon c={it.category} size={40} /></div>
             )}
@@ -41,6 +42,7 @@ const meta = (it: (typeof items)[number]) =>
               <p class="entry-meta">
                 {meta(it)}
                 {it.url && <> · <a href={it.url} target="_blank" rel="noopener">原文</a></>}
+                {credit(it)}
               </p>
             </div>
           </div>
@@ -53,9 +55,9 @@ const meta = (it: (typeof items)[number]) =>
     <section class="week-sec">
       <h2>更多资讯</h2>
       {rest.map((it) => (
-        <div class="entry">
+        <div class={it.image ? 'entry has-img' : 'entry'}>
           {it.image ? (
-            <img class="entry-img" src={it.image} alt={it.imageAlt || ''} loading="lazy" />
+            <img class="entry-img" src={it.image} alt={it.imageAlt || it.title} loading="lazy" width="320" height="200" />
           ) : (
             <span class="entry-icon" data-c={it.category} title={it.category}><CatIcon c={it.category} size={22} /></span>
           )}
@@ -66,6 +68,7 @@ const meta = (it: (typeof items)[number]) =>
               <span class="tag" data-c={it.category}>{it.category}</span>
               {meta(it)}
               {it.url && <> · <a href={it.url} target="_blank" rel="noopener">原文</a></>}
+              {credit(it)}
             </p>
           </div>
         </div>

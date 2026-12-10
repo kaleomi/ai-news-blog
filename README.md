@@ -43,11 +43,12 @@ cover: /images/005-cover.jpg   # 本期封面，建议宽高比 8:3
 coverAlt: 封面图说明
 items:
   - title: ……
-    image: /images/005-nano-banana.png   # 这一条的配图
+    image: /images/005/04.jpg   # 这一条的配图
     imageAlt: 图片说明
+    imageCredit: blog.google    # 图片来源，显示为「图片：blog.google」
 ```
 
-新闻网站的图片大多有版权，外链图片在国内也可能加载不出来，建议只用自己截的图、拍的照片或允许转载的图片。
+目前的配图取自原文页面的分享图（og:image），已下载到 `public/images/期数/`，从自己的服务器加载。这些图片的版权属于原网站，页面上都注明了来源；如果有人要求删除，删掉图片文件和对应的 `image` 行即可。
 
 期数最大的一期会显示在首页，其余自动进入「往期」。还没写完的一期在开头加 `draft: true`，就不会发布。
 
